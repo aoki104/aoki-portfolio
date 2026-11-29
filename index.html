@@ -530,6 +530,25 @@ section, #top { scroll-margin-top: 0; }
 /* Contact: form button */
 .form-cta { margin: 0; max-width: none; }
 .form-cta .btn, .svc-cta .btn { font-family: var(--body); font-size: 17px; padding: 9px 22px 8px; }
+
+/* About lists, compact: awards in two tight columns, credits as one flowing line per category */
+.about h3 { margin-top: clamp(22px, 3.2vw, 32px); }
+.awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 36px); margin-top: 10px; border-top: 0; }
+.awards li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 3px 10px; padding: 7px 0; border-bottom: 1px dotted var(--lav); }
+.awards b { font-size: 15px; line-height: 1.5; }
+.awards span { font-size: 12px; padding: 0 7px; margin-left: auto; }
+.creds { display: block; margin-top: 10px; }
+.creds dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; padding: 7px 0; border-top: 0; border-bottom: 1px dotted var(--lav); }
+.creds dt { flex: none; margin: 0 14px 0 0; font-size: 12px; padding: 0 7px; }
+.creds dd { padding: 0; font-size: 14px; line-height: 1.7; }
+.creds dd:not(:last-child)::after { content: "/"; margin: 0 9px; color: var(--edge-dark); }
+@media (max-width: 720px) {
+  .awards { grid-template-columns: 1fr; }
+  .awards li { padding: 6px 0; }
+  .awards b { font-size: 14px; }
+  .awards span { margin-left: 0; }
+  .creds dd { font-size: 13.5px; }
+}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
