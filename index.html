@@ -473,6 +473,13 @@ section, #top { scroll-margin-top: 0; }
   .hero-sns a { min-width: 0; padding: 6px 4px 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-char { animation: none; } }
+
+/* News: the latest six stay open; older entries fold away behind one button */
+.news.folded li:nth-child(n+7) { display: none; }
+.fold-btn { display: block; margin-top: 20px; margin-bottom: 0; padding: 7px 20px 6px; font-family: var(--body); font-size: 15px; color: var(--ink); cursor: pointer; background: var(--win); border: 2px solid; border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light); box-shadow: 0 0 0 1px var(--ink); }
+.fold-btn:hover { background: var(--accent); }
+.fold-btn:active { border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark); }
+.fold-btn[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -652,6 +659,7 @@ section, #top { scroll-margin-top: 0; }
         <li><span class="tc mono">2025.09.02</span><a href="https://radiko.jp/share/?sid=INT&amp;t=20250902000000&amp;noreload=1"><p class="title">ラジオ出演</p></a></li>
         <li><span class="tc mono">2025.08.10</span><div><p class="title">秋葉原UDXシアター 上映</p></div></li>
       </ol>
+      <button class="fold-btn" id="news-more" type="button" hidden></button>
     </div>
   </section>
 
@@ -1184,6 +1192,23 @@ document.querySelectorAll('img[data-yt]').forEach(function (img) {
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// News: show the latest six entries; one button opens and closes the older ones.
+(function () {
+  var list = document.querySelector('ol.news'), btn = document.getElementById('news-more'), KEEP = 6;
+  if (!list || !btn) return;
+  var rest = list.children.length - KEEP;
+  if (rest <= 0) return;
+  function label() { btn.textContent = list.classList.contains('folded') ? '過去のニュースを見る（あと ' + rest + ' 件） \u25BC' : '閉じる \u25B2'; }
+  list.classList.add('folded'); btn.hidden = false; label();
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', function () {
+    var open = list.classList.toggle('folded') === false;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    label();
+    if (!open) document.getElementById('news').scrollIntoView();
+  });
 })();
 </script>
 </body>
