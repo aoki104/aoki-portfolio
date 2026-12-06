@@ -500,6 +500,8 @@ section, #top { scroll-margin-top: 0; }
 /* Showreel: a silent, looping cinema band right under the hero */
 .reel { position: relative; z-index: 1; background: #000; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); line-height: 0; }
 .reel video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 804; object-fit: cover; pointer-events: none; }
+/* Never show the browser's own play button or control bar (iPhone Low Power Mode draws one) */
+.reel video::-webkit-media-controls, .reel video::-webkit-media-controls-panel, .reel video::-webkit-media-controls-start-playback-button, .reel video::-webkit-media-controls-play-button, .reel video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
 
 /* News: the latest six stay open; older entries fold away behind one button */
 .news.folded li:nth-child(n+7) { display: none; }
@@ -631,7 +633,7 @@ section, #top { scroll-margin-top: 0; }
   </div>
 
   <div class="reel">
-    <video id="reel" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="reel-poster.jpg" width="1920" height="804" aria-label="AoKi104 ショーリール（無音）"></video>
+    <video id="reel" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="reel2-poster.jpg" width="1920" height="804" aria-label="AoKi104 ショーリール（無音）"></video>
   </div>
 
   <canvas class="mosaic strip" aria-hidden="true"></canvas>
@@ -1348,9 +1350,16 @@ document.querySelectorAll('img[data-yt]').forEach(function (img) {
   function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function start() {
     v.muted = true;
-    v.src = window.matchMedia('(max-width: 760px)').matches ? 'reel-sp.mp4' : 'reel.mp4';
+    v.autoplay = true;
+    v.controls = false;
+    v.src = window.matchMedia('(max-width: 760px)').matches ? 'reel2-sp.mp4' : 'reel2.mp4';
     if (onScreen) play();
   }
+  /* Where autoplay is held back (Low Power Mode), start on the first touch anywhere on the page */
+  var evs = ['touchend', 'click', 'keydown'];
+  function kick() { if (v.src && v.paused && onScreen) play(); }
+  evs.forEach(function (e) { document.addEventListener(e, kick, { passive: true }); });
+  v.addEventListener('playing', function () { evs.forEach(function (e) { document.removeEventListener(e, kick); }); });
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
