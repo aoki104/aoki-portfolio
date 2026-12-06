@@ -537,6 +537,15 @@ section, #top { scroll-margin-top: 0; }
 .reel-ctl .rl { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 4px; background: var(--term); color: var(--accent); }
 .reel-ctl .rl::before { content: ""; width: 8px; height: 8px; background: var(--accent); animation: reel-lamp 1s steps(1) infinite; }
 @keyframes reel-lamp { 50% { background: transparent; } }
+
+/* Tighter spacing between windows */
+.hero { padding: clamp(20px, 4vw, 44px) 0 clamp(18px, 2.6vw, 30px); }
+.desk { margin-top: clamp(14px, 2.4vw, 26px); gap: clamp(14px, 2vw, 22px); }
+.term-win { margin-top: clamp(0px, 1.6vw, 18px); }
+.reel-win { margin-top: clamp(14px, 2.2vw, 24px); }
+section { padding-bottom: clamp(20px, 3vw, 34px); }
+canvas.strip { margin-bottom: clamp(16px, 2.4vw, 26px); }
+@media (max-width: 760px) { .term-win { margin-top: 0; } }
 @media (max-width: 760px) {
   .reel-win { margin-right: 10px; margin-bottom: 14px; }
   .reel-win::before { transform: translate(5px, 5px); }
