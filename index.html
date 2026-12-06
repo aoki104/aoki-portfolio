@@ -498,7 +498,30 @@ section, #top { scroll-margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .pb-char { animation: none; } }
 
 /* Showreel: a silent, looping cinema band right under the hero */
-.reel { position: relative; z-index: 1; background: #000; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); line-height: 0; }
+.reel-win { margin: clamp(22px, 4vw, 44px) 0 0; background: var(--win); border: 2px solid; border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light); box-shadow: 8px 8px 0 rgba(42, 37, 82, .35); }
+.reel { position: relative; margin: 6px 6px 0; background: #000; border: 2px solid; border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark); line-height: 0; }
+.reel-ctl { display: flex; align-items: center; gap: 8px; padding: 8px; font-family: var(--pixel); font-size: 13px; line-height: 1; color: var(--ink); white-space: nowrap; }
+.reel-ctl .rb { flex: none; width: 34px; height: 26px; display: grid; place-items: center; background: var(--win); border: 2px solid; border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light); box-shadow: 0 0 0 1px var(--ink); }
+.reel-ctl .rb.on { background: var(--accent); border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark); }
+.reel-ctl .rb i { display: block; }
+.reel-ctl .i-play { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ink); margin-left: 2px; }
+.reel-ctl .i-pause { width: 10px; height: 11px; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); box-sizing: border-box; }
+.reel-ctl .i-stop { width: 10px; height: 10px; background: var(--ink); }
+.reel-ctl .rp { flex: 1 1 auto; min-width: 0; height: 18px; margin: 0 4px; padding: 3px; background: var(--term); border: 2px solid; border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark); }
+.reel-ctl .rp i { display: block; width: 0; height: 100%; background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 10px); }
+.reel-ctl .rt { flex: none; min-width: 7.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.reel-ctl .rl { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 4px; background: var(--term); color: var(--accent); }
+.reel-ctl .rl::before { content: ""; width: 8px; height: 8px; background: var(--accent); animation: reel-lamp 1s steps(1) infinite; }
+@keyframes reel-lamp { 50% { background: transparent; } }
+@media (max-width: 760px) {
+  .reel-win { box-shadow: 5px 5px 0 rgba(42, 37, 82, .35); }
+  .reel { margin: 4px 4px 0; }
+  .reel-ctl { gap: 6px; padding: 6px; font-size: 10px; }
+  .reel-ctl .rb { width: 28px; height: 22px; }
+  .reel-ctl .rb.x, .reel-ctl .rl { display: none; }
+  .reel-ctl .rp { height: 16px; margin: 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .reel-ctl .rl::before { animation: none; } }
 .reel video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 804; object-fit: cover; pointer-events: none; }
 /* Never show the browser's own play button or control bar (iPhone Low Power Mode draws one) */
 .reel video::-webkit-media-controls, .reel video::-webkit-media-controls-panel, .reel video::-webkit-media-controls-start-playback-button, .reel video::-webkit-media-controls-play-button, .reel video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
@@ -629,11 +652,21 @@ section, #top { scroll-margin-top: 0; }
           <div class="term" id="term"></div>
         </div>
       </div>
+      <div class="reel-win">
+        <div class="bar"><span>DEMO REEL</span></div>
+        <div class="reel">
+          <video id="reel" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="reel2-poster.jpg" width="1920" height="804" aria-label="AoKi104 デモリール（無音）"></video>
+        </div>
+        <div class="reel-ctl" aria-hidden="true">
+          <span class="rb on"><i class="i-play"></i></span>
+          <span class="rb x"><i class="i-pause"></i></span>
+          <span class="rb x"><i class="i-stop"></i></span>
+          <span class="rp"><i id="reel-bar"></i></span>
+          <span class="rt" id="reel-time">00:00 / 01:06</span>
+          <span class="rl">PLAY</span>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <div class="reel">
-    <video id="reel" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="reel2-poster.jpg" width="1920" height="804" aria-label="AoKi104 ショーリール（無音）"></video>
   </div>
 
   <canvas class="mosaic strip" aria-hidden="true"></canvas>
@@ -1356,6 +1389,13 @@ document.querySelectorAll('img[data-yt]').forEach(function (img) {
     if (onScreen) play();
   }
   /* Where autoplay is held back (Low Power Mode), start on the first touch anywhere on the page */
+  var bar = document.getElementById('reel-bar'), tim = document.getElementById('reel-time');
+  function mmss(t) { t = Math.floor(t || 0); return ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2); }
+  v.addEventListener('timeupdate', function () {
+    var d = v.duration || 66;
+    if (bar) bar.style.width = Math.min(100, v.currentTime / d * 100) + '%';
+    if (tim) tim.textContent = mmss(v.currentTime) + ' / ' + mmss(d);
+  });
   var evs = ['touchend', 'click', 'keydown'];
   function kick() { if (v.src && v.paused && onScreen) play(); }
   evs.forEach(function (e) { document.addEventListener(e, kick, { passive: true }); });
