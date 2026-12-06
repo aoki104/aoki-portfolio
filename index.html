@@ -497,6 +497,10 @@ section, #top { scroll-margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-char { animation: none; } }
 
+/* Showreel: a silent, looping cinema band right under the hero */
+.reel { position: relative; z-index: 1; background: #000; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); line-height: 0; }
+.reel video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 804; object-fit: cover; pointer-events: none; }
+
 /* News: the latest six stay open; older entries fold away behind one button */
 .news.folded li:nth-child(n+7) { display: none; }
 .fold-btn { display: block; margin-top: 20px; margin-bottom: 0; padding: 7px 20px 6px; font-family: var(--body); font-size: 15px; color: var(--ink); cursor: pointer; background: var(--win); border: 2px solid; border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light); box-shadow: 0 0 0 1px var(--ink); }
@@ -624,6 +628,10 @@ section, #top { scroll-margin-top: 0; }
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="reel">
+    <video id="reel" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="reel-poster.jpg" width="1920" height="804" aria-label="AoKi104 ショーリール（無音）"></video>
   </div>
 
   <canvas class="mosaic strip" aria-hidden="true"></canvas>
@@ -1328,6 +1336,30 @@ document.querySelectorAll('img[data-yt]').forEach(function (img) {
     label();
     if (!open) document.getElementById('news').scrollIntoView();
   });
+})();
+</script>
+<script>
+/* Showreel: pick the light file on phones, start after the page has loaded, pause while off screen */
+(function () {
+  var v = document.getElementById('reel');
+  if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var onScreen = true;
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function start() {
+    v.muted = true;
+    v.src = window.matchMedia('(max-width: 760px)').matches ? 'reel-sp.mp4' : 'reel.mp4';
+    if (onScreen) play();
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      onScreen = es[0].isIntersecting;
+      if (!v.src) return;
+      if (onScreen) play(); else v.pause();
+    }, { rootMargin: '200px 0px' }).observe(v);
+  }
+  document.addEventListener('visibilitychange', function () { if (v.src && !document.hidden && onScreen) play(); });
 })();
 </script>
 </body>
