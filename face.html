@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aoki Toshiki</title>
+<meta name="description" content="青木俊樹（AoKi¹⁰⁴）のポートフォリオ。生成AIによるMV、アニメーション、企業映像の企画・演出・制作。NCG CCO、NCG ENTERTAINMENT プロデューサー。">
+<meta name="robots" content="noindex">
+<meta name="google-site-verification" content="yIe7L3tImM0evRZPYQdI7GUIzMVPadKL7uv8y5Aq5CU">
+<link rel="canonical" href="https://www.aokitosh.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aoki Toshiki">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://www.aokitosh.com/">
+<meta property="og:title" content="Aoki Toshiki｜生成AI × 映像制作">
+<meta property="og:description" content="青木俊樹（AoKi¹⁰⁴）のポートフォリオ。生成AIによるMV、アニメーション、企業映像の企画・演出・制作。">
+<meta property="og:image" content="https://www.aokitosh.com/og.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aoki_tosh">
+<meta name="twitter:title" content="Aoki Toshiki｜生成AI × 映像制作">
+<meta name="twitter:description" content="青木俊樹（AoKi¹⁰⁴）のポートフォリオ。生成AIによるMV、アニメーション、企業映像の企画・演出・制作。">
+<meta name="twitter:image" content="https://www.aokitosh.com/og.png?v=6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"青木俊樹","alternateName":["Aoki Toshiki","AoKi¹⁰⁴"],"url":"https://www.aokitosh.com/","image":"https://www.aokitosh.com/portrait.jpg","jobTitle":"映像ディレクター / プロデューサー","worksFor":{"@type":"Organization","name":"NCG ENTERTAINMENT","url":"https://ncg-entertainment.com"},"sameAs":["https://twitter.com/aoki_tosh","https://www.instagram.com/aoki_tosh/","https://www.threads.com/@aoki_tosh","https://www.tiktok.com/@aoki_tosh","https://note.com/aok_tosh"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="portrait.jpg" media="(min-width: 761px)">
+<link rel="preload" as="image" href="portrait-sp.jpg" media="(max-width: 760px)">
+<style>
+/* FACE edition: the person is the poster. Black stage, one big green-lit portrait, heavy type that
+   runs off the edges, green tape for everything that is happening. Activity comes before works. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --ink: #f4f4ef;
+  --dim: #9b9b94;
+  --line: #2a2a27;
+  --g: #12e834;
+  --g2: #7fe07a;
+  --head: "Dela Gothic One", "Hiragino Sans", sans-serif;
+  --en: "Anton", "Impact", sans-serif;
+  --dot: "DotGothic16", ui-monospace, monospace;
+  --body: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --gut: clamp(16px, 4vw, 56px);
+  --header-h: 56px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: var(--g); color: #000; }
+
+/* film grain over everything */
+body::after { content: ""; position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .6s steps(3) infinite; }
+@keyframes grain { 33% { transform: translate(-4%, 3%); } 66% { transform: translate(3%, -5%); } }
+
+/* ---------- header ---------- */
+header.top { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gut); color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.35); transition: background .25s; }
+header.top.solid { background: rgba(11, 11, 11, .92); text-shadow: none; }
+.brand { font-family: var(--en); font-size: 24px; letter-spacing: .02em; line-height: 1; }
+.brand sup { font-size: .5em; margin-left: 1px; }
+header.top nav { display: flex; gap: clamp(14px, 2.4vw, 30px); font-family: var(--en); font-size: 15px; letter-spacing: .08em; }
+header.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: clamp(600px, 100svh, 1000px); display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); overflow: hidden; }
+.hero-photo { position: relative; background: #4fbf54; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; animation: push 9s ease-out both; }
+@keyframes push { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-photo .stamp { position: absolute; left: var(--gut); bottom: clamp(20px, 4vw, 48px); font-family: var(--dot); font-size: 13px; line-height: 1.5; color: #000; background: var(--g); padding: 6px 10px; }
+.hero-txt { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--header-h) + 24px) var(--gut) clamp(28px, 5vw, 64px) clamp(20px, 3vw, 44px); }
+.hero-txt .role { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(18px, 3vw, 30px); }
+.hero-txt .role span { font-family: var(--head); font-size: clamp(12px, 1.2vw, 15px); line-height: 1; padding: 8px 10px 7px; border: 2px solid var(--ink); }
+.hero-txt .role span:first-child { background: var(--g); border-color: var(--g); color: #000; }
+.jp { margin: 0; font-family: var(--head); font-weight: 400; font-size: clamp(64px, 11.5vw, 190px); line-height: .98; letter-spacing: -.02em; }
+.en { margin: 6px 0 0 -.06em; font-family: var(--en); font-size: clamp(52px, 9.6vw, 164px); line-height: .9; letter-spacing: -.005em; color: transparent; -webkit-text-stroke: 2px var(--ink); white-space: nowrap; margin-right: calc(-1 * var(--gut) - 40px); }
+.en b { font-weight: 400; color: var(--g); -webkit-text-stroke: 0; }
+.catch { margin-top: clamp(22px, 3.4vw, 40px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.catch strong { font-family: var(--head); font-weight: 400; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.3; }
+.catch span { font-family: var(--en); font-size: clamp(16px, 1.7vw, 22px); letter-spacing: .06em; color: var(--g); }
+.catch span i { font-style: normal; font-family: var(--head); font-size: .82em; letter-spacing: 0; color: var(--ink); margin-left: 8px; }
+.sns { margin-top: clamp(22px, 3vw, 34px); display: flex; flex-wrap: wrap; gap: 8px; }
+.sns a { font-family: var(--en); font-size: 14px; letter-spacing: .1em; line-height: 1; padding: 10px 14px 9px; border: 1px solid var(--line); background: #141413; transition: background .15s, color .15s; }
+.sns a:hover { background: var(--g); color: #000; border-color: var(--g); }
+.sns a.ask { border-color: var(--g); color: var(--g); }
+.hero-txt > * { position: relative; z-index: 1; }
+.hero-txt > .side-no { position: absolute; z-index: 0; right: var(--gut); top: calc(var(--header-h) + 18px); font-family: var(--en); font-size: clamp(90px, 14vw, 230px); line-height: .8; color: #161615; user-select: none; }
+.hero-txt > .side-no sup { font-size: .4em; vertical-align: top; }
+
+/* ---------- tape ---------- */
+.tape { position: relative; z-index: 2; background: var(--g); color: #000; overflow: hidden; white-space: nowrap; border-block: 3px solid #000; transform: rotate(-1.2deg); margin: -14px -20px 0; }
+.tape.rev { transform: rotate(1deg); margin: 0 -20px; background: var(--ink); }
+.tape div { display: inline-block; padding: 12px 0 10px; font-family: var(--en); font-size: clamp(22px, 3vw, 40px); line-height: 1; letter-spacing: .04em; animation: tape 30s linear infinite; }
+.tape.rev div { animation-direction: reverse; animation-duration: 38s; }
+.tape div span { margin: 0 .5em; }
+.tape div em { font-style: normal; font-family: var(--head); font-size: .8em; }
+@keyframes tape { to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+section { position: relative; padding: clamp(64px, 10vw, 140px) var(--gut) 0; }
+.sh { display: flex; align-items: flex-end; gap: 16px; margin-bottom: clamp(28px, 4.5vw, 56px); border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.sh h2 { margin: 0; font-family: var(--en); font-weight: 400; font-size: clamp(56px, 10vw, 150px); line-height: .82; letter-spacing: -.01em; }
+.sh small { font-family: var(--head); font-size: clamp(13px, 1.3vw, 17px); line-height: 1.2; padding-bottom: .3em; }
+.sh .cnt { margin-left: auto; font-family: var(--dot); font-size: 13px; color: var(--dim); padding-bottom: .4em; }
+
+/* ---------- activity ---------- */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); margin-bottom: clamp(28px, 4vw, 48px); }
+.stats li { padding: clamp(14px, 2vw, 24px); border-right: 1px solid var(--line); }
+.stats li:last-child { border-right: 0; }
+.stats b { display: block; font-family: var(--en); font-weight: 400; font-size: clamp(44px, 6.4vw, 96px); line-height: .9; color: var(--g); }
+.stats b sub { font-size: .38em; vertical-align: baseline; margin-left: 2px; color: var(--ink); }
+.stats span { display: block; margin-top: 8px; font-family: var(--head); font-size: clamp(12px, 1.2vw, 15px); line-height: 1.3; }
+
+.acts { border-top: 1px solid var(--line); }
+.acts li { border-bottom: 1px solid var(--line); }
+.acts a, .acts .row { display: grid; grid-template-columns: 7.6em 5.6em minmax(0, 1fr) 2em; align-items: center; gap: clamp(10px, 2vw, 28px); padding: clamp(14px, 2vw, 22px) 4px; transition: background .15s, padding .15s; }
+.acts a:hover { background: var(--g); color: #000; padding-left: 14px; }
+.acts .d { font-family: var(--en); font-size: clamp(18px, 2vw, 26px); letter-spacing: .03em; line-height: 1; }
+.acts .k { justify-self: start; font-family: var(--head); font-size: 12px; line-height: 1; padding: 6px 8px 5px; border: 1px solid currentColor; }
+.acts .k.win { background: var(--g); border-color: var(--g); color: #000; }
+.acts a:hover .k.win { background: #000; color: var(--g); border-color: #000; }
+.acts .t { font-family: var(--head); font-size: clamp(17px, 2.1vw, 28px); line-height: 1.35; }
+.acts .t small { display: block; margin-top: 4px; font-family: var(--body); font-size: 13px; color: var(--dim); }
+.acts a:hover .t small { color: #000; }
+.acts .ar { font-family: var(--en); font-size: 22px; text-align: right; }
+.acts li.old { display: none; }
+.acts.open li.old { display: block; }
+.more { margin-top: 18px; font: inherit; font-family: var(--en); font-size: 16px; letter-spacing: .1em; color: var(--ink); background: none; border: 2px solid var(--ink); padding: 12px 22px 10px; cursor: pointer; }
+.more:hover { background: var(--ink); color: #000; }
+
+/* ---------- reel ---------- */
+.reel { margin: clamp(64px, 10vw, 140px) 0 0; position: relative; background: #000; line-height: 0; }
+.reel video { width: 100%; height: auto; aspect-ratio: 1920 / 804; object-fit: cover; pointer-events: none; }
+.reel video::-webkit-media-controls, .reel video::-webkit-media-controls-start-playback-button, .reel video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+.reel .lbl { position: absolute; left: var(--gut); top: clamp(14px, 2vw, 24px); display: flex; align-items: center; gap: 10px; font-family: var(--en); font-size: clamp(16px, 2vw, 26px); letter-spacing: .08em; line-height: 1; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.reel .lbl::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--g); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- works ---------- */
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
+.works li:first-child { grid-column: span 2; grid-row: span 2; }
+.works a { display: block; }
+.works .fr { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #1a1a18; }
+.works .fr img, .works .fr iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; transition: transform .4s, filter .4s; filter: grayscale(.35) contrast(1.05); }
+.works a:hover .fr img { transform: scale(1.04); filter: none; }
+.works .fr::after { content: "▶"; position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; display: grid; place-items: center; font-size: 14px; color: #000; background: var(--g); }
+.works .fr.on::after { display: none; }
+.works .no { position: absolute; left: 10px; top: 8px; font-family: var(--en); font-size: 15px; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.works .ti { margin-top: 10px; font-family: var(--head); font-size: clamp(14px, 1.4vw, 17px); line-height: 1.45; }
+.works li:first-child .ti { font-size: clamp(18px, 2.2vw, 28px); }
+.works .me { margin-top: 4px; font-size: 12.5px; line-height: 1.6; color: var(--dim); }
+.works .won { color: var(--g); }
+.cue { margin-top: clamp(26px, 4vw, 44px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(18px, 3vw, 40px); }
+.cue li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cue .no { flex: none; font-family: var(--en); font-size: 15px; color: var(--dim); padding-top: 2px; }
+.cue .ti { font-family: var(--head); font-size: 14.5px; line-height: 1.5; }
+.cue .me { font-size: 12.5px; color: var(--dim); }
+.cue .won { color: var(--g); }
+
+/* ---------- about ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.face { position: relative; }
+.face img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: normal; }
+.face::after { content: ""; position: absolute; inset: 0; background: var(--g); mix-blend-mode: multiply; }
+.face .logos { position: absolute; right: -14px; bottom: -18px; z-index: 2; display: flex; align-items: flex-end; gap: 8px; }
+.face .logos a { display: block; background: #fff; padding: 6px; transform: rotate(-4deg); box-shadow: 4px 4px 0 #000; }
+.face .logos a + a { transform: rotate(3deg); }
+.face .logos img { filter: none; width: auto; height: 62px; aspect-ratio: auto; }
+.bio .name { font-family: var(--head); font-size: clamp(34px, 4.4vw, 60px); line-height: 1.1; }
+.bio .name span { display: block; margin-top: 6px; font-family: var(--en); font-size: clamp(16px, 1.6vw, 21px); letter-spacing: .08em; color: var(--dim); }
+.bio .titles { margin: 20px 0 22px; display: grid; gap: 8px; }
+.bio .titles li { width: fit-content; font-family: var(--head); font-size: clamp(14px, 1.5vw, 18px); line-height: 1.3; padding: 9px 14px 8px; background: var(--ink); color: #000; }
+.bio .titles li:first-child { background: var(--g); }
+.bio > p { max-width: 36em; }
+.bio .note { margin-top: 12px; font-size: 13px; color: var(--dim); }
+.bio h3 { margin: 34px 0 10px; font-family: var(--en); font-weight: 400; font-size: 22px; letter-spacing: .1em; color: var(--g); }
+.awards li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.awards b { font-weight: 700; }
+.awards span { flex: none; font-family: var(--head); font-size: 13px; color: var(--g); }
+.creds { display: grid; gap: 8px; font-size: 13.5px; }
+.creds div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 12px; }
+.creds dt { font-family: var(--head); font-size: 12px; padding-top: 2px; color: var(--dim); }
+.creds dd { margin: 0; }
+
+/* ---------- service / contact ---------- */
+.svc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.svc li { padding: 20px 16px 24px 0; border-right: 1px solid var(--line); padding-left: 16px; }
+.svc li:first-child { padding-left: 0; }
+.svc li:last-child { border-right: 0; }
+.svc i { display: block; font-style: normal; font-family: var(--en); font-size: 40px; line-height: 1; color: var(--g); }
+.svc b { display: block; margin: 10px 0 8px; font-family: var(--head); font-weight: 400; font-size: 16px; line-height: 1.4; }
+.svc p { font-size: 13px; color: var(--dim); line-height: 1.7; }
+.contact { padding-bottom: clamp(64px, 10vw, 120px); }
+.cta { display: block; margin-top: 8px; background: var(--g); color: #000; padding: clamp(26px, 5vw, 56px) clamp(20px, 4vw, 48px); transition: background .15s; }
+.cta:hover { background: var(--ink); }
+.cta small { display: block; font-family: var(--head); font-size: clamp(14px, 1.6vw, 19px); }
+.cta strong { display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--en); font-weight: 400; font-size: clamp(48px, 10vw, 150px); line-height: .9; letter-spacing: -.01em; }
+.cta strong span { font-size: .5em; }
+.mailrow { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; align-items: baseline; }
+.mailrow a { font-family: var(--en); font-size: clamp(22px, 3vw, 38px); letter-spacing: .02em; }
+.mailrow a:hover { color: var(--g); }
+.mailrow p { color: var(--dim); font-size: 13.5px; }
+footer { border-top: 1px solid var(--line); padding: 20px var(--gut) 28px; display: flex; justify-content: space-between; font-family: var(--en); font-size: 14px; letter-spacing: .08em; color: var(--dim); }
+
+/* reveal on scroll */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ---------- phone ---------- */
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats li:nth-child(3) { border-right: 0; }
+  .stats li:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc li, .svc li:first-child { padding: 18px 14px 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+  header.top nav { font-size: 13px; gap: 12px; }
+  header.top nav .x { display: none; }
+  .hero { display: block; min-height: 0; }
+  .hero-photo { height: clamp(460px, 78svh, 680px); }
+  .hero-photo img { object-position: 50% 18%; }
+  .hero-photo .stamp { display: none; }
+  .hero-txt { margin-top: -240px; padding: 0 var(--gut) 40px; background: linear-gradient(to bottom, rgba(11,11,11,0) 0, rgba(11,11,11,.7) 90px, var(--bg) 190px); padding-top: 120px; }
+  .jp { font-size: 19vw; }
+  .en { font-size: 15.5vw; -webkit-text-stroke-width: 1.5px; }
+  .hero-txt > .side-no { display: none; }
+  .hero { height: auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats li { border-right: 1px solid var(--line) !important; border-top: 1px solid var(--line); }
+  .stats li:nth-child(-n+2) { border-top: 0; }
+  .stats li:nth-child(2n) { border-right: 0 !important; }
+  .stats li:last-child { grid-column: span 2; border-right: 0 !important; }
+  .acts a, .acts .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "d k" "t t"; gap: 8px 12px; }
+  .acts .d { grid-area: d; } .acts .k { grid-area: k; justify-self: end; } .acts .t { grid-area: t; } .acts .ar { display: none; }
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .works li:first-child { grid-column: span 2; grid-row: auto; }
+  .works .ti { font-size: 13px; }
+  .works .me { font-size: 11.5px; }
+  .works .fr::after { width: 30px; height: 30px; font-size: 11px; right: 6px; bottom: 6px; }
+  .cue { grid-template-columns: minmax(0, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .face { margin-right: 14px; }
+  .face .logos img { height: 48px; }
+  .svc { grid-template-columns: minmax(0, 1fr); }
+  .tape { margin-top: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">AoKi<sup>104</sup></a>
+  <nav>
+    <a href="#activity">ACTIVITY</a>
+    <a href="#works">WORKS</a>
+    <a href="#about">ABOUT</a>
+    <a class="x" href="#service">SERVICE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-photo">
+      <picture>
+        <source media="(max-width: 760px)" srcset="portrait-sp.jpg">
+        <img src="portrait.jpg" alt="青木俊樹のポートレート" width="1200" height="1600" fetchpriority="high">
+      </picture>
+      <p class="stamp">VIDEO DIRECTOR / PRODUCER<br>20+ YEARS ON SET</p>
+    </div>
+    <div class="hero-txt">
+      <span class="side-no" aria-hidden="true">AoKi<sup>104</sup></span>
+      <p class="role"><span>NCG／CCO</span><span>NCG ENTERTAINMENT／プロデューサー</span></p>
+      <h1 class="jp">青木<br>俊樹</h1>
+      <p class="en" aria-hidden="true">AOKI <b>TOSHIKI</b></p>
+      <div class="catch">
+        <strong>生成AI × 映像制作。</strong>
+        <span>SHINE RAW.<i>原石のまま輝け。</i></span>
+      </div>
+      <div class="sns">
+        <a href="https://x.com/aoki_tosh" target="_blank" rel="noopener">X</a>
+        <a href="https://www.instagram.com/aoki_tosh/" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="https://www.tiktok.com/@aoki_tosh" target="_blank" rel="noopener">TIKTOK</a>
+        <a href="https://note.com/aok_tosh/n/n0d4f0b4db2de" target="_blank" rel="noopener">NOTE</a>
+        <a class="ask" href="https://marshmallow-qa.com/2xpn4h6ewa2s5n9" target="_blank" rel="noopener">匿名で相談 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tape" aria-hidden="true"><div><span>SPEAKER</span><span>★</span><span>JUDGE</span><span>★</span><span>DIRECTOR</span><span>★</span><span>PRODUCER</span><span>★</span><span>VJ</span><span>★</span><span><em>生成AI × 映像制作</em></span><span>★</span><span>SPEAKER</span><span>★</span><span>JUDGE</span><span>★</span><span>DIRECTOR</span><span>★</span><span>PRODUCER</span><span>★</span><span>VJ</span><span>★</span><span><em>生成AI × 映像制作</em></span><span>★</span></div></div>
+
+  <section id="activity">
+    <div class="sh rv"><h2>ACTIVITY</h2><small>活動・出演</small><span class="cnt">2025 — 2026</span></div>
+    <ul class="stats rv">
+      <li><b>20<sub>+</sub></b><span>映像制作 歴</span></li>
+      <li><b>7</b><span>受賞・入賞</span></li>
+      <li><b>6</b><span>登壇</span></li>
+      <li><b>2</b><span>審査員</span></li>
+      <li><b>3</b><span>メディア出演</span></li>
+    </ul>
+    <ol class="acts" id="acts">
+      <li class="rv"><a href="https://x.com/aoki_tosh/status/2130959026267582854" target="_blank" rel="noopener"><span class="d">2026.12.09</span><span class="k">登壇</span><span class="t">AI Video Meetup in Tokyo<small>主催 AIMovieStudio</small></span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://x.com/aoki_tosh/status/2125567630606237966" target="_blank" rel="noopener"><span class="d">2026.11.26</span><span class="k">VJ</span><span class="t">ZEROTOKYO「VIRAL」VJ 出演<small>DJ jidarakuda　VJ AoKi¹⁰⁴　VJMOV neruko / SEIIIRU</small></span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://x.com/aoki_tosh/status/2112156532750336354" target="_blank" rel="noopener"><span class="d">2026.10.16</span><span class="k win">受賞</span><span class="t">TapNow × Kling AI「Arena Peak Asia Tokyo」日本エリア賞<small>TALK BACK ―私の人形は口が悪い―</small></span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://x.com/aoki_tosh/status/2110669917980963328" target="_blank" rel="noopener"><span class="d">2026.10.16</span><span class="k">出演</span><span class="t">虎ノ門広告祭、AI Creative Challenge 東京大会</span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://www.creators-edge.com/2026-top" target="_blank" rel="noopener"><span class="d">2026.09.29</span><span class="k">登壇</span><span class="t">CREATORS EDGE 2026<small>玄光社</small></span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://x.com/aoki_tosh/status/2093646286818087064" target="_blank" rel="noopener"><span class="d">2026.08.29</span><span class="k">登壇</span><span class="t">ロボットカーニバルAIフィルムコンテスト 開幕祭シンポジウム<small>東京藝術大学</small></span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://colo-tek.com/news/20260728" target="_blank" rel="noopener"><span class="d">2026.07.30</span><span class="k">審査</span><span class="t">COLOTEK 賞金1,000万円 審査員</span><span class="ar">↗</span></a></li>
+      <li class="rv"><a href="https://www.columbia.co.jp/press/details/20260401-2" target="_blank" rel="noopener"><span class="d">2026.04.01</span><span class="k">就任</span><span class="t">NCG ENTERTAINMENT CCO 就任</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://www.columbia.co.jp/press/details/20260222" target="_blank" rel="noopener"><span class="d">2026.02.22</span><span class="k win">受賞</span><span class="t">COLOTEK 最優秀賞</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://www.tokiwavalley.com" target="_blank" rel="noopener"><span class="d">2026.01.24</span><span class="k win">受賞</span><span class="t">大阪AI文化万博 大賞</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://www.famitsu.com/article/202601/63627" target="_blank" rel="noopener"><span class="d">2026.01.21</span><span class="k">掲載</span><span class="t">ファミ通 掲載</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://www.sony.jp/store/retail/ginza/" target="_blank" rel="noopener"><span class="d">2025.12.27</span><span class="k">上映</span><span class="t">ソニーストア銀座 上映（12.27〜28）</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://www.web3bb2025.pivot-tokyo.com" target="_blank" rel="noopener"><span class="d">2025.12.24</span><span class="k">登壇</span><span class="t">AIBB 登壇</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://crossmedia.kyoto/kyoto-xr/" target="_blank" rel="noopener"><span class="d">2025.12.07</span><span class="k">登壇</span><span class="t">HISTORICA X 登壇</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://www.nfft.jp" target="_blank" rel="noopener"><span class="d">2025.11.19</span><span class="k">出展</span><span class="t">Inter BEE 出展（NFFT2026）</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://ai-video-generator.peatix.com" target="_blank" rel="noopener"><span class="d">2025.10.13</span><span class="k">出演</span><span class="t">トークイベント出演</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://neocrea-after.vercel.app/" target="_blank" rel="noopener"><span class="d">2025.09.20</span><span class="k">出演</span><span class="t">NEOCREA AFTER PARTY</span><span class="ar">↗</span></a></li>
+      <li class="old"><a href="https://radiko.jp/share/?sid=INT&amp;t=20250902000000&amp;noreload=1" target="_blank" rel="noopener"><span class="d">2025.09.02</span><span class="k">出演</span><span class="t">ラジオ出演</span><span class="ar">↗</span></a></li>
+      <li class="old"><div class="row"><span class="d">2025.08.10</span><span class="k">上映</span><span class="t">秋葉原UDXシアター 上映</span><span class="ar"></span></div></li>
+    </ol>
+    <button class="more" id="acts-more" type="button">ALL ACTIVITY ＋</button>
+  </section>
+
+  <div class="reel">
+    <video id="reel" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="reel2-poster.jpg" width="1920" height="804" aria-label="AoKi104 デモリール（無音）"></video>
+    <span class="lbl" aria-hidden="true">DEMO REEL 2026</span>
+  </div>
+  <div class="tape rev" aria-hidden="true"><div><span>WORKS</span><span>★</span><span><em>制作実績</em></span><span>★</span><span>MV</span><span>★</span><span>ANIMATION</span><span>★</span><span>SHORT FILM</span><span>★</span><span>LIVE VISUAL</span><span>★</span><span>WORKS</span><span>★</span><span><em>制作実績</em></span><span>★</span><span>MV</span><span>★</span><span>ANIMATION</span><span>★</span><span>SHORT FILM</span><span>★</span><span>LIVE VISUAL</span><span>★</span></div></div>
+
+  <section id="works">
+    <div class="sh rv"><h2>WORKS</h2><small>制作実績</small><span class="cnt">19 TITLES</span></div>
+    <ol class="works">
+      <li class="rv"><a href="https://youtu.be/KTKNFUpieBk" data-yt="KTKNFUpieBk" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/KTKNFUpieBk/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-01</span></span><p class="ti">聖飢魔II「押忍 -Os-」公式MV</p><p class="me">CAPCOM『ストリートファイター6』メカ本田テーマ曲</p></a></li>
+      <li class="rv"><a href="https://youtu.be/_4ed0oZvUtg" data-yt="_4ed0oZvUtg" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/_4ed0oZvUtg/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-02</span></span><p class="ti">TALK BACK ―私の人形は口が悪い―</p><p class="me">Team ARS　AoKi¹⁰⁴ / りあ / せんたく　<span class="won">Arena Peak Asia Tokyo 日本エリア賞</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/yCrWCyHPYPA" data-yt="yCrWCyHPYPA" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/yCrWCyHPYPA/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-03</span></span><p class="ti">HOLD</p><p class="me">AI Short Film　CapCut Showcase 上映</p></a></li>
+      <li class="rv"><a href="https://youtu.be/9Exn2zhxBYg" data-yt="9Exn2zhxBYg" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/9Exn2zhxBYg/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-04</span></span><p class="ti">夏祭</p><p class="me">Int.Lab 共作　<span class="won">CapCutハッカソン2026 最優秀賞</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/tr9V1V2eyfY" data-yt="tr9V1V2eyfY" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/tr9V1V2eyfY/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-05</span></span><p class="ti">美空ひばり / 川の流れのように 公式MV</p><p class="me"><span class="won">COLOTEK グランプリ最優秀賞</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/yneb2Z1VWVk" data-yt="yneb2Z1VWVk" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/yneb2Z1VWVk/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-06</span></span><p class="ti">美空ひばり / 二人きりで 公式MV</p><p class="me">neruko Int.Lab 共作</p></a></li>
+      <li class="rv"><a href="https://youtu.be/AhrcToptprE" data-yt="AhrcToptprE" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/AhrcToptprE/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-07</span></span><p class="ti">德永英明「飾りじゃないのよ涙は」公式 Lyric Video</p><p class="me">日本コロムビア</p></a></li>
+      <li class="rv"><a href="https://youtu.be/EPDbjlAPv5s" data-yt="EPDbjlAPv5s" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/EPDbjlAPv5s/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-08</span></span><p class="ti">奈落 -The Abyss, Nameless-</p><p class="me">TOKYO MX 放送　AI EYES -AIクリエイティブの現在地-</p></a></li>
+      <li class="rv"><a href="https://youtu.be/fGlebk_uwnI" data-yt="fGlebk_uwnI" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/fGlebk_uwnI/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-09</span></span><p class="ti">黒淵</p><p class="me">Int.Lab anT Project　ソニーストア銀座 上映　<span class="won">大阪AI文化万博 最優秀賞</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/7NVejx0hVHo" data-yt="7NVejx0hVHo" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/7NVejx0hVHo/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-10</span></span><p class="ti">EXPO2025 関西・大阪万博 KIDS EXPO U-18</p><p class="me">オープニング映像</p></a></li>
+      <li class="rv"><a href="https://youtu.be/3ZG127Xb7Ts" data-yt="3ZG127Xb7Ts" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/3ZG127Xb7Ts/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-11</span></span><p class="ti">Creative Monsters</p><p class="me"><span class="won">VGT Motion Award 2025 finalist</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/DYNPmkAR5F0" data-yt="DYNPmkAR5F0" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/DYNPmkAR5F0/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-12</span></span><p class="ti">Show Me Beast</p><p class="me">楽曲「Party of Monsters」氷川きよし / 小室哲哉　<span class="won">COLOTEK グランプリ 最優秀賞</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/k3AgaEMHBF4" data-yt="k3AgaEMHBF4" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/k3AgaEMHBF4/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-13</span></span><p class="ti">IVS20XX in Cyber Kyoto City</p><p class="me"><span class="won">IVS2025 NEOCREA finalist</span></p></a></li>
+      <li class="rv"><a href="https://youtu.be/Tcqd382pfGY" data-yt="Tcqd382pfGY" target="_blank" rel="noopener"><span class="fr"><img src="https://i.ytimg.com/vi/Tcqd382pfGY/maxresdefault.jpg" alt="" loading="lazy"><span class="no">W-14</span></span><p class="ti">GENERATE</p><p class="me"><span class="won">Runway Gen:48 4th ファイナリスト</span></p></a></li>
+    </ol>
+    <ol class="cue">
+      <li><span class="no">W-15</span><div><p class="ti">紗奈 SANA「New ME」Music Video</p><p class="me">KLab AI Entertainment（AI音楽専門レーベル）</p></div></li>
+      <li><span class="no">W-16</span><div><p class="ti">教育AIサミット 共創アカデミー オープニング映像</p><p class="me">文部科学省後援</p></div></li>
+      <li><span class="no">W-17</span><div><p class="ti">Sai Design Arena 出品作</p><p class="me"><span class="won">Sai Design Arena 生成AIコンテスト 最優秀賞</span></p></div></li>
+      <li><span class="no">W-18</span><div><p class="ti">BlackBeethoven MV予告</p><p class="me">秋葉原UDXシアター 上映</p></div></li>
+      <li><span class="no">W-19</span><div><p class="ti">Hit Rock Generate</p><p class="me">漫画アニメーション</p></div></li>
+    </ol>
+  </section>
+
+  <section id="about">
+    <div class="sh rv"><h2>ABOUT</h2><small>プロフィール</small></div>
+    <div class="about">
+      <figure class="face rv" style="margin:0">
+        <img src="portrait-face.jpg" alt="" width="900" height="900" loading="lazy">
+        <div class="logos">
+          <a href="https://ncg-entertainment.com" target="_blank" rel="noopener"><img src="sticker-ncg-ent.png" alt="NCG ENTERTAINMENT 公式サイト" width="320" height="377"></a>
+          <a href="https://www.columbia.co.jp/" target="_blank" rel="noopener"><img src="sticker-nc-group.png" alt="NIPPON COLUMBIA GROUP 公式サイト" width="520" height="236"></a>
+        </div>
+      </figure>
+      <div class="bio rv">
+        <p class="name">青木俊樹<span>AOKI TOSHIKI / AoKi¹⁰⁴</span></p>
+        <ul class="titles">
+          <li>NCG／CCO（最高クリエイティブ責任者）</li>
+          <li>NCG ENTERTAINMENT／プロデューサー</li>
+        </ul>
+        <p>映像ディレクターとして20年以上、映像制作、VFX、3DCG、モーショングラフィックスを手がけてきました。現在は生成AIを制作の中心に置き、MV、アニメーション、企業映像をつくっています。</p>
+        <p class="note">NCG は日本コロムビアグループ、NCG ENTERTAINMENT はそのAIクリエイター共創レーベルです。</p>
+        <h3>AWARDS</h3>
+        <ul class="awards">
+          <li><b>TapNow × Kling AI「Arena Peak Asia Tokyo」</b><span>日本エリア賞</span></li>
+          <li><b>CapCutハッカソン2026</b><span>最優秀賞</span></li>
+          <li><b>日本コロムビア COLOTEK</b><span>グランプリ 最優秀賞（2作品）</span></li>
+          <li><b>大阪AI文化万博</b><span>大賞</span></li>
+          <li><b>Sai Design Arena 生成AIコンテスト</b><span>最優秀賞</span></li>
+          <li><b>IVS NEOCREA クリエイティブコンテスト</b><span>準グランプリ</span></li>
+          <li><b>Runway Gen:48</b><span>ファイナリスト</span></li>
+        </ul>
+        <h3>SPEAKER / JUDGE / MEDIA</h3>
+        <dl class="creds">
+          <div><dt>登壇</dt><dd>AI Video Meetup in Tokyo　CREATORS EDGE 2026（玄光社）　ロボットカーニバルAIフィルムコンテスト 開幕祭シンポジウム（東京藝術大学）　HISTORICA X　AIBB</dd></div>
+          <div><dt>審査・運営</dt><dd>COLOTEK 審査員・運営　AI FUSION FES 審査員</dd></div>
+          <div><dt>メディア</dt><dd>TOKYO MX「AI EYES -AIクリエイティブの現在地-」　ファミ通　ラジオ出演</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="sh rv"><h2>SERVICE</h2><small>ご依頼いただける内容</small></div>
+    <ul class="svc rv">
+      <li><i>01</i><b>MV・リリックビデオ</b><p>企画、演出から生成、編集、仕上げまで一貫して担当します。</p></li>
+      <li><i>02</i><b>アニメーション・ショートフィルム</b><p>オリジナルの物語とキャラクターを、生成AIで映像にします。</p></li>
+      <li><i>03</i><b>企業・イベント映像</b><p>オープニング映像、PR映像、会場で流す演出映像を制作します。</p></li>
+      <li><i>04</i><b>VJ・ライブ映像</b><p>楽曲に合わせた映像素材の制作と、本番のVJを行います。</p></li>
+      <li><i>05</i><b>登壇・審査・セミナー</b><p>生成AIを使った映像制作の実例と手順をお話しします。</p></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="sh rv"><h2>CONTACT</h2><small>ご依頼・ご相談</small></div>
+    <a class="cta rv" href="https://docs.google.com/forms/d/e/1FAIpQLSd1Q_UYfikGUkkL087EWz0969SGvOMj-_x7fZNkJYcLDpcQgA/viewform" target="_blank" rel="noopener"><small>依頼フォームを開く</small><strong>LET'S MAKE IT.<span>→</span></strong></a>
+    <div class="mailrow rv">
+      <a href="mailto:contact@aokitosh.com">contact@aokitosh.com</a>
+      <p>MV、アニメーション、企業映像、登壇や審査のご依頼は、フォームまたはメールでお知らせください。</p>
+    </div>
+  </section>
+</main>
+
+<footer><span>© 2026 AoKi¹⁰⁴</span><span>@aoki_tosh</span></footer>
+
+<script>
+(function () {
+  /* reveal on scroll */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  /* header turns solid once past the photo */
+  var hd = document.querySelector('header.top');
+  function hs() { hd.classList.toggle('solid', window.scrollY > window.innerHeight * .6); }
+  window.addEventListener('scroll', hs, { passive: true }); hs();
+
+  /* activity fold */
+  var acts = document.getElementById('acts'), more = document.getElementById('acts-more');
+  more.addEventListener('click', function () {
+    var open = acts.classList.toggle('open');
+    more.textContent = open ? 'CLOSE －' : 'ALL ACTIVITY ＋';
+  });
+
+  /* works: thumbnails that fail at maxres fall back, and play inline on click */
+  document.querySelectorAll('.works img').forEach(function (img) {
+    img.addEventListener('load', function () { if (img.naturalWidth && img.naturalWidth < 200) img.src = img.src.replace('maxresdefault', 'hqdefault'); });
+    img.addEventListener('error', function () { img.src = img.src.replace('maxresdefault', 'hqdefault'); }, { once: true });
+  });
+  if (window.top === window.self) {
+    document.querySelectorAll('.works a[data-yt]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var fr = a.querySelector('.fr');
+        if (fr.classList.contains('on')) { ev.preventDefault(); return; }
+        ev.preventDefault();
+        fr.classList.add('on');
+        fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe>';
+      });
+    });
+  }
+
+  /* reel: light file on phones, start after load, pause off screen, first touch if autoplay was held */
+  var v = document.getElementById('reel');
+  if (v && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var on = false;
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function start() { v.muted = true; v.autoplay = true; v.controls = false; v.src = window.matchMedia('(max-width: 760px)').matches ? 'reel2-sp.mp4' : 'reel2.mp4'; if (on) play(); }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (!v.src) return; if (on) play(); else v.pause(); }, { rootMargin: '200px 0px' }).observe(v);
+    else on = true;
+    ['touchend', 'click', 'keydown'].forEach(function (e) { document.addEventListener(e, function () { if (v.src && v.paused && on) play(); }, { passive: true }); });
+  }
+})();
+</script>
+</body>
+</html>
